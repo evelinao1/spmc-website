@@ -5,6 +5,7 @@ type Attachment = {
   name: string;
   url: string;
   mime: string;
+  updatedAt?: string;
 };
 
 type DocumentSection = {

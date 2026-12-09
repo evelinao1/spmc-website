@@ -1,3 +1,4 @@
+
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL;
 
 type Attachment = {
@@ -5,7 +6,18 @@ type Attachment = {
   name: string;
   url: string;
   mime: string;
+  updatedAt?: string;
 };
+
+function getFileUrl(file: Attachment) {
+  const url = new URL(file.url, STRAPI_URL);
+
+  if (file.updatedAt) {
+    url.searchParams.set("v", file.updatedAt);
+  }
+
+  return url.toString();
+}
 
 function getFileLabel(mime: string, name: string) {
   if (
@@ -61,7 +73,7 @@ export function AttachmentsList({
         {attachments.map((file) => (
           <a
             key={file.id}
-            href={`${STRAPI_URL}${file.url}`}
+            href={getFileUrl(file)}
             target="_blank"
             rel="noopener noreferrer"
             className="group flex items-center justify-between gap-4 border-b border-slate-200 py-2.5"
